@@ -1,40 +1,16 @@
+import { examples, key, loadTasks, type Task } from './tasks'
 import './style.css'
 import {createIcons, Layers, Plus, Info, Pencil, Trash2, CalendarDays, Check} from 'lucide'
 
-interface Task {
-  id: number
-  title: string
-  course: string
-  due: string
-  done: boolean
-}
 type Filter = 'Semua' | 'Belum Selesai' | 'Selesai'
 const filters: Filter[] = ['Semua','Belum Selesai','Selesai']
 let filter: Filter = 'Semua'
 const get = <T extends HTMLElement = HTMLElement>(selector: string) => document.querySelector<T>(selector)!
 const date = (day: Date) => day.toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'})
-const key = 'ruang-tugas:v1'
-const examples = [
-  ['Laporan praktikum SQL','Manajemen Basis Data'],
-  ['Simulasi topologi jaringan','Jaringan Komputer'],
-  ['Membuat aplikasi kamera','Pengembangan Aplikasi Mobile'],
-  ['Membuat aplikasi daftar tugas','Pengembangan Aplikasi Web'],
-  ['Desain wireframe aplikasi','Interaksi Manusia dan Komputer'],
-  ['Implementasi algoritma pencarian','Intelegensia Buatan']
-]
 for (const [,course] of examples) {
   get('#courses').append(new Option(course,course))
 }
-const saved: Task[] | null = JSON.parse(localStorage.getItem(key) ?? 'null')
-const oldTitles = ['Membuat aplikasi daftar tugas','Laporan praktikum SQL','Desain wireframe aplikasi','Presentasi kelompok']
-const oldCourses = ['Pengembangan Aplikasi Web','Basis Data','Interaksi Manusia dan Komputer','Rekayasa Perangkat Lunak']
-const untouched = saved?.length === 4 && saved.every((task,i) =>
-  task.id === i && task.title === oldTitles[i] && task.course === oldCourses[i] && task.done === (i === 3))
-let tasks: Task[] = saved && !untouched ? saved : examples.map(([title,course],id)=>{
-  const d = new Date()
-  d.setDate(d.getDate()+id+1)
-  return {id,title,course,done:id===0,due:d.toLocaleDateString('sv-SE')}
-})
+let tasks = loadTasks()
 const editor = get<HTMLDialogElement>('#editor')
 const form = get<HTMLFormElement>('form')
 let editing: Task | undefined
@@ -106,4 +82,5 @@ function render(){
   createIcons({icons:{Layers,Plus,Info,Pencil,Trash2,CalendarDays,Check}})
 }
 render()
+
 
