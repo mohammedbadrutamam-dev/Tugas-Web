@@ -55,3 +55,7 @@ h2,strong{font-size:17px}
 .primary,#about{padding:10px;gap:5px}
 nav{height:64px}
 }
+
+.react-link{margin-left:auto;font-size:14px;font-weight:600;color:var(--green);text-decoration:none}
+.react-link:hover{text-decoration:underline}
+@media(max-width:550px){nav{flex-wrap:wrap;height:auto;padding:10px 0;gap:3px}.react-link{order:3;width:100%;padding:6px 0}}
