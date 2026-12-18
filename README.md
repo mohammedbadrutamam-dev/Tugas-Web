@@ -1,3 +1,3 @@
 # Ruang Tugas
 
-Pengelola tugas kuliah.
+Kelola tugas kuliah langsung di browser.
