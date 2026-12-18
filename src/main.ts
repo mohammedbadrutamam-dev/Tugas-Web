@@ -15,15 +15,25 @@ const get = <T extends HTMLElement = HTMLElement>(selector: string) => document.
 const date = (day: Date) => day.toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'})
 const key = 'ruang-tugas:v1'
 const examples = [
+  ['Laporan praktikum SQL','Manajemen Basis Data'],
+  ['Simulasi topologi jaringan','Jaringan Komputer'],
+  ['Membuat aplikasi kamera','Pengembangan Aplikasi Mobile'],
   ['Membuat aplikasi daftar tugas','Pengembangan Aplikasi Web'],
-  ['Laporan praktikum SQL','Basis Data'],
   ['Desain wireframe aplikasi','Interaksi Manusia dan Komputer'],
-  ['Presentasi kelompok','Rekayasa Perangkat Lunak']
+  ['Implementasi algoritma pencarian','Intelegensia Buatan']
 ]
-let tasks: Task[] = JSON.parse(localStorage.getItem(key) ?? 'null') ?? examples.map(([title,course],id)=>{
+for (const [,course] of examples) {
+  get('#courses').append(new Option(course,course))
+}
+const saved: Task[] | null = JSON.parse(localStorage.getItem(key) ?? 'null')
+const oldTitles = ['Membuat aplikasi daftar tugas','Laporan praktikum SQL','Desain wireframe aplikasi','Presentasi kelompok']
+const oldCourses = ['Pengembangan Aplikasi Web','Basis Data','Interaksi Manusia dan Komputer','Rekayasa Perangkat Lunak']
+const untouched = saved?.length === 4 && saved.every((task,i) =>
+  task.id === i && task.title === oldTitles[i] && task.course === oldCourses[i] && task.done === (i === 3))
+let tasks: Task[] = saved && !untouched ? saved : examples.map(([title,course],id)=>{
   const d = new Date()
   d.setDate(d.getDate()+id+1)
-  return {id,title,course,done:id===3,due:d.toLocaleDateString('sv-SE')}
+  return {id,title,course,done:id===0,due:d.toLocaleDateString('sv-SE')}
 })
 const editor = get<HTMLDialogElement>('#editor')
 const form = get<HTMLFormElement>('form')
@@ -96,3 +106,4 @@ function render(){
   createIcons({icons:{Layers,Plus,Info,Pencil,Trash2,CalendarDays,Check}})
 }
 render()
+
