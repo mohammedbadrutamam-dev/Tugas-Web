@@ -16,10 +16,10 @@
 <dialog id="editor"><form>
 <h2 id="heading"></h2>
 <label>Judul tugas<input name="title" required maxlength="100" pattern=".*\S.*"></label>
-<label>Mata kuliah<input name="course" required maxlength="60" pattern=".*\S.*"></label>
+<label>Mata kuliah<input name="course" list="courses" required maxlength="60" pattern=".*\S.*"></label>
 <label>Tenggat<input name="due" type="date" required></label>
 <footer><button type="button" class="close">Batal</button><button class="primary">Simpan</button></footer>
-</form></dialog>
+<datalist id="courses"></datalist></form></dialog>
 <dialog id="help"><h2>Tentang aplikasi</h2>
 <p>Tugas tersimpan di browser perangkat ini. Daftar awal berisi contoh yang bisa diubah atau dihapus.</p>
 <p><b>Git</b> mencatat perubahan lewat commit. Branch memisahkan pengembangan fitur sebelum digabung lewat merge. GitHub menyediakan tempat untuk menyimpan repositori dan meninjau Pull Request.</p>
