@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ruang Tugas</title>
+  <script type="module" crossorigin src="./assets/index-DlBDOSBA.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DMZ6U9fq.css">
+</head>
+<body>
+<header><nav><strong><i data-lucide="layers"></i><span id="brand"></span></strong>
+<button id="about"><i data-lucide="info"></i>Tentang aplikasi</button></nav></header>
+<main>
+<section><div id="today"></div><h1>Tugas Kuliah</h1>
+<p id="summary"></p><progress aria-label="Progres tugas"></progress></section>
+<div class="bar"><h2>Daftar Tugas</h2><button class="primary" id="add"><i data-lucide="plus"></i>Tambah Tugas</button></div>
+<div id="tabs"></div><div id="list"></div>
+</main>
+<dialog id="editor"><form>
+<h2 id="heading"></h2>
+<label>Judul tugas<input name="title" required maxlength="100" pattern=".*\S.*"></label>
+<label>Mata kuliah<input name="course" list="courses" required maxlength="60" pattern=".*\S.*"></label>
+<label>Tenggat<input name="due" type="date" required></label>
+<footer><button type="button" class="close">Batal</button><button class="primary">Simpan</button></footer>
+<datalist id="courses"></datalist></form></dialog>
+<dialog id="help"><h2>Tentang aplikasi</h2>
+<p>Tugas tersimpan di browser perangkat ini. Daftar awal berisi contoh yang bisa diubah atau dihapus.</p>
+<p><b>Git</b> mencatat perubahan lewat commit. Branch memisahkan pengembangan fitur sebelum digabung lewat merge. GitHub menyediakan tempat untuk menyimpan repositori dan meninjau Pull Request.</p>
+<p><b>npm</b> mengelola paket dan menjalankan skrip di package.json. Lucide menyediakan ikon sebagai dependency aplikasi. Vite, TypeScript dan Playwright adalah devDependencies untuk pengembangan dan pengujian.</p>
+<p>Versi semantik mengikuti major.minor.patch untuk perubahan yang memutus kompatibilitas, fitur kompatibel, dan perbaikan. ^1.2.3 mengizinkan pembaruan sebelum 2.0.0 dan ~1.2.3 sebelum 1.3.0.</p>
+<p><b>TypeScript</b> mendefinisikan bentuk data tugas. Compiler tsc memeriksa tipe tanpa menghasilkan file. Saat npm run dev, Vite menjalankan server dan transpiler mengubah TypeScript menjadi JavaScript. Saat npm run build, bundler Vite menggabungkan modul dan mengoptimalkan aset ke folder dist.</p>
+<p><b>Environment variables</b> memisahkan konfigurasi dari kode. VITE_APP_NAME dari .env menentukan nama aplikasi. Nilai VITE_ terlihat di browser sehingga hanya cocok untuk data publik. Git mengabaikan .env dan menyimpan contoh di .env.example.</p>
+<button class="close primary">Tutup</button></dialog></body></html>
