@@ -4,4 +4,4 @@ Kelola tugas kuliah langsung di browser dengan TypeScript dan Vite. Data contoh 
 
 Salin .env.example menjadi .env lalu jalankan npm ci dan npm run dev. Gunakan npm run build untuk membuat dist dan npm run preview untuk melihat hasilnya.
 
-Untuk pengujian, jalankan npm run dev -- --port 5192 lalu npm test di terminal kedua dengan Google Chrome terpasang.
+Untuk pengujian, jalankan npm run build lalu npm test dengan Google Chrome terpasang.
